@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neat Notes - Organized Note Taking</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📒</span>
+        <h1 class="brand-title">Neat Notes</h1>
+      </div>
+      <button id="themeToggle" class="btn btn-ghost" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <!-- Controls -->
+    <main class="container">
+      <section class="controls">
+        <div class="control-left">
+          <div class="input-icon">
+            <span aria-hidden="true">🔎</span>
+            <input id="searchInput" type="text" placeholder="Search notes..." />
+          </div>
+        </div>
+        <div class="control-right">
+          <select id="tagFilter" class="select">
+            <option value="all">All Tags</option>
+          </select>
+          <button id="addNoteBtn" class="btn btn-primary">+ Add Note</button>
+        </div>
+      </section>
+
+      <!-- Grid -->
+      <section id="notesContainer" class="grid"></section>
+
+      <!-- Empty state -->
+      <section id="emptyState" class="empty hidden" aria-live="polite">
+        <div class="empty-icon" aria-hidden="true">📘</div>
+        <h3>No notes found</h3>
+        <p>Create your first note by clicking the “Add Note” button.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <dialog id="noteModal" class="modal">
+    <form method="dialog" class="modal-card">
+      <header class="modal-header">
+        <h3 id="modalTitle">Add New Note</h3>
+        <button type="button" id="closeModal" class="btn btn-ghost" aria-label="Close">✖</button>
+      </header>
+
+      <div class="modal-body">
+        <label class="label" for="noteTitle">Title</label>
+        <input id="noteTitle" type="text" class="input" required />
+
+        <label class="label" for="noteContent">Content</label>
+        <textarea id="noteContent" rows="6" class="textarea" required></textarea>
+
+        <label class="label" for="noteTags">Tags (comma separated)</label>
+        <input id="noteTags" type="text" class="input" placeholder="work, school, personal" />
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" id="cancelNote" class="btn">Cancel</button>
+        <button type="button" id="saveNote" class="btn btn-primary">Save Note</button>
+        <button type="button" id="deleteNote" class="btn btn-danger hidden">Delete</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
